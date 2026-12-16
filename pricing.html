@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo pricing</title>
+<meta name="claude:search" content="Pricing page for Kairo, an AI scheduling app for work, personal life and goals. Visitors switch between monthly and yearly billing, compare the Starter, Pro and Family and Team plans in a full feature table, see how the free trial works and read billing questions. Warm cream page with a coral and pink striated light wave behind the plan cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.phero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 85%,transparent) 0,color-mix(in srgb,var(--bg) 30%,transparent) 40%,transparent 70%,var(--bg2) 100%);pointer-events:none}
+.phero .wrap{position:relative;z-index:2;padding-block:72px 88px}
+.phero .intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:48px}
+.phero h1{font-size:clamp(40px,5.6vw,64px)}
+.phero .intro .lede{text-align:center}
+.tier{background:var(--glass);backdrop-filter:blur(18px)}
+.tier.hot{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--sun),var(--coral),var(--pink)) border-box}
+.tier .was{font-size:14px;color:var(--mute);min-height:22px}
+.tier .was s{margin-right:6px}
+.seats{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.seats button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 18px Inter,sans-serif;cursor:pointer}
+.seats output{min-width:2ch;text-align:center;color:var(--ink);font-weight:600}
+.incl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:40px;font-size:14px;color:var(--mute)}
+.incl span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:middle}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font:400 20px Outfit,sans-serif;padding-bottom:18px;vertical-align:bottom}
+thead th.hot{color:var(--coral)}
+tbody th{font:500 13px Inter,sans-serif;color:var(--coral);text-align:left;padding:28px 0 10px;border-bottom:1px solid var(--line)}
+td.hot{background:color-mix(in srgb,var(--coral2) 35%,transparent)}
+td .y{display:inline-block;width:12px;height:6px;border-left:1.6px solid var(--coral);border-bottom:1.6px solid var(--coral);transform:rotate(-45deg) translate(1px,-2px)}
+td .n{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.cmp{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:8px 28px 20px}
+@media(max-width:600px){.cmp{padding:4px 14px 14px}th,td{padding:12px 6px}thead th{font-size:16px}}
+
+.trial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.trial .step p{color:var(--mute)}
+@media(max-width:800px){.trial{grid-template-columns:minmax(0,1fr)}}
+
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.promise div{border-radius:22px;padding:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.promise p{color:var(--mute);font-size:15px}
+@media(max-width:800px){.promise{grid-template-columns:minmax(0,1fr)}}
+nav ul a[aria-current]{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="index.html"><i></i>KAIRO</a>
+    <ul>
+      <li><a href="features.html">Product</a></li>
+      <li><a href="index.html#life">Solutions</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="end">
+      <a class="login" href="signup.html#login">Log in</a>
+      <a class="btn soft" href="signup.html">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<section class="phero" id="plans">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Pricing that fits your life</h1>
+      <p class="lede">Start free, upgrade when Kairo starts saving you time. Every paid plan comes with a 14-day trial and no card needed.</p>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button type="button" id="mBtn" aria-pressed="false">Monthly</button>
+        <button type="button" id="yBtn" aria-pressed="true">Yearly · save 20%</button>
+      </div>
+    </div>
+    <div class="price" id="price"></div>
+    <div class="incl"><span>All your devices</span><span>Encrypted data</span><span>Cancel anytime</span><span>Export your data</span><span>Email support</span></div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="head"><h2>Compare every feature</h2><p class="lede">Everything in each plan, side by side.</p></div>
+    <div class="cmp scroll">
+      <table>
+        <thead><tr><th scope="col"><span style="font:500 14px Inter,sans-serif;color:var(--mute)">Feature</span></th><th scope="col">Starter</th><th scope="col" class="hot">Pro</th><th scope="col">Family &amp; Team</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band areas">
+  <div class="wrap">
+    <div class="head"><h2>How the free trial works</h2><p class="lede">Two weeks of everything in Pro or Family &amp; Team, with no surprises at the end.</p></div>
+    <div class="trial steps" id="trial"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="promise" id="promise"></div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div><h2>Billing<br>questions</h2><p class="lede" style="margin-top:18px">Need a hand choosing? Write to hello@kairo.app.</p></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="final">
+    <h2>Try Pro free for 14 days</h2>
+    <p>Let Kairo plan your next two weeks. If it doesn't give you time back, stay on Starter for free.</p>
+    <div class="cta"><a class="btn pri" href="signup.html">Start free trial</a><a class="btn sec" href="index.html#demo">Try the planner</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="index.html"><i></i>KAIRO</a>
+      <p>The AI scheduler for your work, your life and everything beyond.</p>
+      <form class="news" id="news"><input id="newsEmail" type="email" placeholder="Your email" aria-label="Email for newsletter" required><button class="btn pri" type="submit">Subscribe</button></form>
+      <p id="newsMsg" class="note" hidden>Thanks! This preview doesn't send anything yet.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="index.html#how">How it works</a></li><li><a href="#">Integrations</a></li><li><a href="#">Download</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="index.html#life">Professionals</a></li><li><a href="index.html#life">Students</a></li><li><a href="index.html#life">Families</a></li><li><a href="index.html#life">Freelancers</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Help center</a></li><li><a href="#">Changelog</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Kairo. All rights reserved.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span></div>
+</footer>
+
+<script>
+{
+const tiers=[
+ {n:'Starter',m:0,y:0,d:'For trying AI planning on your own.',f:['1 connected calendar','AI daily plan','Up to 30 active tasks','Mobile and web apps'],b:'Start free'},
+ {n:'Pro',m:12,y:9.6,d:'For people who want their whole life planned.',f:['Unlimited calendars and tasks','Smart rescheduling','Goals, habits and focus time','Life balance insights','Priority AI'],b:'Start 14-day trial',hot:1},
+ {n:'Family & Team',m:8,y:6.4,seat:1,d:'Plan together, from 2 to 20 people.',f:['Everything in Pro for each person','Shared calendars','Find-a-time for groups','Admin and billing controls'],b:'Start 14-day trial'}
+];
+let yearly=true,seats=4;
+const mB=document.getElementById('mBtn'),yB=document.getElementById('yBtn'),box=document.getElementById('price');
+const money=v=>'$'+(v%1?v.toFixed(2):v);
+const draw=()=>{
+  mB.setAttribute('aria-pressed',!yearly);yB.setAttribute('aria-pressed',yearly);
+  box.innerHTML=tiers.map(t=>{
+    const per=yearly?t.y:t.m,v=t.seat?per*seats:per;
+    const unit=t.seat?` / month for ${seats} people`:' / month';
+    const was=yearly&&t.m?`<s>${money(t.seat?t.m*seats:t.m)}</s>${money(Math.round(v*12*100)/100)} billed yearly`:(t.m?'Billed monthly':'Free forever');
+    const s=t.seat?`<div class="seats"><button type="button" id="less" aria-label="Fewer people">−</button><output id="seatN" aria-live="polite">${seats}</output><button type="button" id="more" aria-label="More people">+</button><span>people · ${money(per)} each</span></div>`:'';
+    return `<div class="tier${t.hot?' hot':''}">${t.hot?'<span class="tag">Most popular</span>':''}<h3>${t.n}</h3><div class="amt">${money(Math.round(v*100)/100)}<small>${unit}</small></div><div class="was">${was}</div>${s}<p class="lede" style="font-size:15px">${t.d}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${t.hot?'pri':'sec'}" href="signup.html">${t.b}</a></div>`;
+  }).join('');
+};
+mB.onclick=()=>{yearly=false;draw()};yB.onclick=()=>{yearly=true;draw()};
+box.addEventListener('click',e=>{
+  if(e.target.id==='less'&&seats>2){seats--;draw();document.getElementById('less').focus()}
+  if(e.target.id==='more'&&seats<20){seats++;draw();document.getElementById('more').focus()}
+});
+
+const Y=1,N=0;
+const groups=[
+ ['Planning',[['Connected calendars','1','Unlimited','Unlimited'],['Active tasks','30','Unlimited','Unlimited'],['AI daily plan',Y,Y,Y],['Plain-language input',Y,Y,Y],['Smart rescheduling',N,Y,Y],['Focus time protection',N,Y,Y]]],
+ ['Life and goals',[['Habits and goal tracking','3 habits','Unlimited','Unlimited'],['Life balance insights',N,Y,Y],['Daily briefing',N,Y,Y],['Energy-based planning',N,Y,Y]]],
+ ['Together',[['Shared calendars',N,N,Y],['Find-a-time for groups',N,N,Y],['Admin and billing controls',N,N,Y]]],
+ ['Integrations',[['Google, Outlook, Apple',Y,Y,Y],['Slack, Notion, Zoom and more',N,Y,Y],['Two-way task sync',N,Y,Y]]],
+ ['Support and privacy',[['Encrypted data',Y,Y,Y],['Export and delete anytime',Y,Y,Y],['Support','Email','Priority email','Priority + onboarding call']]]
+];
+const cell=(v,i)=>`<td${i===1?' class="hot"':''}>${v===Y?'<span class="y" aria-label="Included"></span>':v===N?'<span class="n" aria-label="Not included">—</span>':v}</td>`;
+document.getElementById('rows').innerHTML=groups.map(([g,r])=>`<tr><th colspan="4" scope="colgroup">${g}</th></tr>`+r.map(([n,...v])=>`<tr><td>${n}</td>${v.map(cell).join('')}</tr>`).join('')).join('');
+
+const trial=[['Day 1','Connect and plan','Link your calendars, tell Kairo your goals and get your first plan in minutes.'],['Day 12','A friendly reminder','We email you two days before the trial ends, with a summary of what Kairo planned.'],['Day 14','You decide','Pick a paid plan, or keep using Starter for free. Nothing is charged automatically.']];
+document.getElementById('trial').innerHTML=trial.map(s=>`<div class="step"><em>${s[0]}</em><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+const promise=[['30-day money back','Not happy in your first 30 days on a paid plan? Write to us for a full refund.'],['Switch anytime','Move between plans whenever you like. We adjust the price for the days left.'],['Your data stays yours','Cancel and export everything in one click. We never sell your data.']];
+document.getElementById('promise').innerHTML=promise.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+const faqs=[['Do I need a card to start the trial?','No. You can try Pro or Family & Team for 14 days without adding any payment details.'],['What happens when my trial ends?','You choose a paid plan or move to Starter for free. Your schedules and tasks stay where they are.'],['How does Family & Team billing work?','You pay per person, from 2 to 20 people. One person manages billing, and you can add or remove people at any time.'],['Can I change or cancel my plan?','Yes, anytime from your settings. Upgrades start right away, and when you cancel you keep access until the end of the period you paid for.'],['Which payment methods do you accept?','All major credit and debit cards, Apple Pay and Google Pay. Yearly business plans can also pay by invoice.'],['Do you offer student or nonprofit discounts?','Yes. Students and registered nonprofits get 50% off Pro. Contact us with proof of status to get your code.']];
+document.getElementById('faqs').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsMsg').hidden=false});
+draw();
+}
+</script>
+<script src="wave.js"></script>
+</body>
+</html>

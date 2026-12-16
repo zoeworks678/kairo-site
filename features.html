@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo features</title>
+<meta name="claude:search" content="Features page for Kairo, an AI scheduling app for work, personal life and goals. Visitors jump between feature sections such as auto-scheduling, plain-language input, smart rescheduling, focus time, goals, life balance, daily briefing, shared calendars and privacy, each shown with a small app mockup. Warm cream page with a coral and pink striated light wave, like a SaaS product tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.fhero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.fhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 55%,transparent) 32%,transparent 55%);pointer-events:none}
+.fhero .wrap{position:relative;z-index:2;padding-block:96px 104px}
+.fhero h1{font-size:clamp(40px,6vw,68px);max-width:12ch}
+.fhero .lede{margin:24px 0 32px;font-size:18px;max-width:46ch}
+@media(max-width:860px){.fhero::after{background:linear-gradient(180deg,var(--bg) 25%,color-mix(in srgb,var(--bg) 60%,transparent) 65%,transparent)}}
+.jump{position:sticky;top:72px;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:8px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mute)}
+.jump a:hover,.jump a.on{color:var(--ink);background:var(--coral2);border-color:transparent}
+@media(max-width:900px){.jump{top:72px}}
+html{scroll-padding-top:140px}
+
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(48px,7vw,96px);border-bottom:1px solid var(--line)}
+.f:nth-child(even) .txt{order:2}
+.f .txt{display:flex;flex-direction:column;gap:18px}
+.f em{font-style:normal;font-size:14px;font-weight:500;color:var(--coral)}
+.f ul{list-style:none;margin:6px 0 0;padding:0}
+.f li{padding:9px 0 9px 28px;position:relative;border-top:1px solid var(--line);font-size:15px}
+.f li::before{content:"";position:absolute;left:3px;top:15px;width:12px;height:6px;border-left:1.6px solid var(--coral);border-bottom:1.6px solid var(--coral);transform:rotate(-45deg)}
+@media(max-width:860px){.f{grid-template-columns:minmax(0,1fr)}.f:nth-child(even) .txt{order:0}}
+
+.vis{position:relative;border-radius:26px;padding:clamp(18px,3vw,32px);background:linear-gradient(135deg,#fde6d3,#f7b9a8 50%,#ef8aa3);overflow:hidden}
+.vis::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 1px,transparent 1px 5px)}
+.vis>.ui{position:relative;background:var(--glass);backdrop-filter:blur(16px);border-radius:18px;padding:20px;border:1px solid color-mix(in srgb,#fff 55%,transparent);box-shadow:0 24px 50px -28px rgba(140,40,50,.5)}
+.ui .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px}
+.ui .top b{font:400 19px Outfit,sans-serif}.ui .top span{font-size:13px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.week h5{margin:0 0 6px;font:500 13px Inter,sans-serif;color:var(--mute)}
+.chip{display:block;font-size:12px;line-height:1.3;padding:7px 8px;border-radius:8px;margin-bottom:6px;background:var(--c);border-left:3px solid var(--d);overflow-wrap:anywhere}
+.chip.new{box-shadow:0 0 0 2px var(--coral)}
+.bubble{padding:14px 16px;border-radius:14px 14px 4px 14px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tokens span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--coral2);color:light-dark(#8f3527,#ffd8cf)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ba h5{margin:0 0 4px;font:500 13px Inter,sans-serif;color:var(--mute)}
+.ba .slot{grid-template-columns:42px minmax(0,1fr);font-size:13px}
+.ba .slot div{padding:6px 8px}
+.ba .moved div{box-shadow:0 0 0 2px var(--coral)}
+.line{position:relative;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin:8px 0}
+.line i{position:absolute;top:5px;bottom:5px;border-radius:7px;background:var(--c);border-left:3px solid var(--d)}
+.hours{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.goal{display:flex;justify-content:space-between;font-size:14px;margin-top:14px}
+.prog{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sun),var(--coral),var(--pink))}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:16px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}.dots i.y{background:var(--coral)}
+.bars div{display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.bars span:last-child{text-align:right;color:var(--mute)}
+.bars b{display:block;height:12px;border-radius:99px;background:var(--d)}
+.brief p{font-size:15px;margin-bottom:12px}
+.brief ul{list-style:none;margin:0;padding:0}
+.brief li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.brief li b{font-weight:500;min-width:48px;color:var(--mute)}
+.ppl{display:flex;margin-bottom:14px}
+.ppl i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:500 13px Inter,sans-serif;font-style:normal;color:#fff;border:2px solid var(--card);margin-right:-8px}
+.av{display:grid;grid-template-columns:56px repeat(6,minmax(0,1fr));gap:4px;font-size:12px;align-items:center;margin-bottom:4px}
+.av span{height:22px;border-radius:5px;background:var(--line)}
+.av span.f1{background:color-mix(in srgb,var(--coral) 55%,transparent)}
+.av span.best{background:var(--coral);box-shadow:0 0 0 2px light-dark(#fff,#22171b),0 0 0 4px var(--coral)}
+.best-t{margin-top:12px;font-size:14px;color:light-dark(#8f3527,#ffcdbf);background:light-dark(#fff4ec,#2c1d20);padding:10px 12px;border-radius:10px}
+.lock li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;list-style:none}
+.lock ul{margin:0;padding:0}
+.lock b{font-weight:500;color:var(--coral)}
+
+.plat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.plat div{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
+.plat b{display:block;font:400 19px Outfit,sans-serif}.plat span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.plat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.soon .step p{color:var(--mute)}
+@media(max-width:800px){.soon{grid-template-columns:minmax(0,1fr)}}
+nav ul a[aria-current]{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="index.html"><i></i>KAIRO</a>
+    <ul>
+      <li><a href="features.html" aria-current="page">Product</a></li>
+      <li><a href="index.html#life">Solutions</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="pricing.html#faq">FAQ</a></li>
+    </ul>
+    <div class="end">
+      <a class="login" href="signup.html#login">Log in</a>
+      <a class="btn soft" href="signup.html">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<section class="fhero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>A planner that thinks ahead</h1>
+    <p class="lede">Kairo does the planning so you don't have to. Here is everything it can do for your work, your life and the goals you keep meaning to start.</p>
+    <div class="cta"><a class="btn pri" href="signup.html">Start free trial</a><a class="btn sec" href="index.html#demo">Try the planner</a></div>
+  </div>
+</section>
+
+<nav class="jump" aria-label="Features on this page"><div class="wrap" id="jump"></div></nav>
+
+<main class="wrap" id="feats"></main>
+
+<section class="band areas">
+  <div class="wrap">
+    <div class="head"><h2>Everywhere you are</h2><p class="lede">Your plan stays in sync on every device, and works offline too.</p></div>
+    <div class="plat" id="plat"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Works with your tools</h2><p class="lede">Kairo connects to the calendars and apps you already use, and keeps them in sync both ways.</p></div>
+    <div class="logos" id="logos"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Coming next</h2><p class="lede">What we're building now, shaped by what our users ask for.</p></div>
+    <div class="soon steps" id="soon"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="final">
+    <h2>See it plan your week</h2>
+    <p>Try every feature free for 14 days. No card needed, and you can stay on Starter for free afterwards.</p>
+    <div class="cta"><a class="btn pri" href="signup.html">Start free trial</a><a class="btn sec" href="pricing.html#compare">Compare plans</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="index.html"><i></i>KAIRO</a>
+      <p>The AI scheduler for your work, your life and everything beyond.</p>
+      <form class="news" id="news"><input id="newsEmail" type="email" placeholder="Your email" aria-label="Email for newsletter" required><button class="btn pri" type="submit">Subscribe</button></form>
+      <p id="newsMsg" class="note" hidden>Thanks! This preview doesn't send anything yet.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="index.html#how">How it works</a></li><li><a href="#">Integrations</a></li><li><a href="#">Download</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="index.html#life">Professionals</a></li><li><a href="index.html#life">Students</a></li><li><a href="index.html#life">Families</a></li><li><a href="index.html#life">Freelancers</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Help center</a></li><li><a href="#">Changelog</a></li><li><a href="pricing.html#faq">FAQ</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Kairo. All rights reserved.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span></div>
+</footer>
+
+<script>
+{
+const K={work:['#fde3d6','#ec6f5c'],me:['#fdeccc','#e7a23a'],health:['#fbdbe5','#e04a7d'],grow:['#efe0f5','#a46bc4'],rest:['#f3ebe4','#b29a8c']};
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const bg=k=>dark()?`color-mix(in srgb,${K[k][1]} 22%,#22171b)`:K[k][0];
+const cv=k=>`--c:${bg(k)};--d:${K[k][1]}`;
+const chip=([n,k,nw])=>`<span class="chip${nw?' new':''}" style="${cv(k)}">${n}</span>`;
+const slot=([t,n,k,cls])=>`<div class="slot${cls?' '+cls:''}"><time>${t}</time><div style="${cv(k)}">${n}</div></div>`;
+
+const V={
+auto:()=>`<div class="top"><b>Next week</b><span>12 tasks placed</span></div><div class="week">${[
+  ['Mon',[['Deep work','work'],['Gym','health',1],['Groceries','me']]],
+  ['Tue',[['Client call','work'],['Report draft','work',1],['Read','grow']]],
+  ['Wed',[['Gym','health',1],['Team sync','work'],['Dinner out','me']]],
+  ['Thu',[['Deep work','work'],['Dentist','me',1],['Guitar','grow']]],
+  ['Fri',[['Gym','health',1],['Review','work'],['Movie','rest']]]
+ ].map(([d,c])=>`<div><h5>${d}</h5>${c.map(chip).join('')}</div>`).join('')}</div>`,
+lang:()=>`<div class="top"><b>Ask Kairo</b><span>Plain words</span></div><div class="bubble">Gym three times a week, mornings, and never on Sundays</div><div class="tokens"><span>Gym</span><span>3 × week</span><span>Mornings</span><span>Not Sunday</span><span>45 min</span></div><div class="best-t">Added to Mon, Wed and Fri at 7:00. I left Tuesday free after your late call.</div>`,
+move:()=>`<div class="top"><b>Your call ran 40 minutes over</b></div><div class="ba"><div><h5>Before</h5>${[['14:00','Client call','work'],['15:00','Write proposal','work'],['16:30','Pick up kids','me'],['18:00','Run','health']].map(slot).join('')}</div><div><h5>After</h5>${[['14:00','Client call','work'],['15:40','Write proposal','work','moved'],['16:30','Pick up kids','me'],['19:30','Run','health','moved']].map(slot).join('')}</div></div>`,
+focus:()=>`<div class="top"><b>Thursday</b><span>3h 30m of focus protected</span></div><div class="line">${[['work',2,18],['me',24,6],['work',33,10],['rest',45,5],['work',52,22],['rest',76,4],['work',82,14]].map(([k,l,w])=>`<i style="${cv(k)};left:${l}%;width:${w}%"></i>`).join('')}</div><div class="hours"><span>8:00</span><span>11:00</span><span>14:00</span><span>17:00</span></div><div class="best-t" style="margin-top:16px">Two focus blocks, with a short break after each meeting.</div>`,
+goal:()=>`<div class="top"><b>Run a 10K</b><span>Goal by 1 March</span></div><div class="goal"><span>Week 5 of 8</span><span>62%</span></div><div class="prog"><i style="width:62%"></i></div><div class="dots">${Array.from({length:14},(_,i)=>`<i class="${[0,1,3,4,5,7,8,10,11,12].includes(i)?'y':''}"></i>`).join('')}</div><div class="goal"><span>Last 14 days</span><span>10 of 14 sessions</span></div><div class="best-t">Next: 6 km easy run, Saturday 8:30.</div>`,
+bal:()=>`<div class="top"><b>This week</b><span>Where your time went</span></div><div class="bars">${[['Work','work',42],['Personal','me',21],['Health','health',12],['Growth','grow',10],['Rest','rest',15]].map(([n,k,p])=>`<div><span>${n}</span><span><b style="--d:${K[k][1]};width:${p/42*100}%"></b></span><span>${p}%</span></div>`).join('')}</div><div class="best-t">Work is up 6 hours on last week. Want me to protect Saturday?</div>`,
+brief:()=>`<div class="top brief"><b>Good morning</b><span>7:00 · Tuesday</span></div><div class="brief"><p>You have a busy day with two meetings and a deadline. I moved your reading to tonight.</p><ul>${[['9:00','Investor deck due at 15:00. You are 70% done.'],['11:00','Product sync. Bring the Q1 numbers.'],['18:00','Leave by 17:40 for dinner at 18:30.']].map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul></div>`,
+share:()=>`<div class="top"><b>Family dinner</b><span>Finding a time</span></div><div class="ppl">${[['A','#ec6f5c'],['J','#e7a23a'],['M','#e04a7d'],['L','#a46bc4']].map(([n,c])=>`<i style="background:${c}">${n}</i>`).join('')}</div><div class="av"><span style="background:none"></span>${['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small style="text-align:center;color:var(--mute)">${d}</small>`).join('')}</div>${[['Alex',[1,0,1,0,1,1]],['Jo',[0,1,1,0,1,1]],['Mia',[1,0,0,1,1,1]],['Leo',[0,1,1,1,0,1]]].map(([n,a])=>`<div class="av"><small>${n}</small>${a.map((v,i)=>`<span class="${i===5?'best':v?'f1':''}"></span>`).join('')}</div>`).join('')}<div class="best-t">Saturday at 18:00 works for all four of you.</div>`,
+priv:()=>`<div class="top"><b>Privacy settings</b></div><div class="lock"><ul>${[['Encryption','On, always'],['Used to train AI','Never'],['Data sold to others','Never'],['Export your data','One click'],['Delete your account','Anytime']].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul></div>`
+};
+
+const F=[
+ ['auto','Auto-scheduling','Your tasks, placed at the right time','Add what you need to do and Kairo finds the best slot for each task. It weighs deadlines, priority and how long things usually take you.',['Plans around your meetings and commitments','Learns how long tasks really take you','Moves low-priority tasks before urgent ones slip']],
+ ['lang','Plain-language input','Just say it the way you would say it','No forms or settings. Type a sentence, and Kairo turns it into tasks, habits and events with the right times.',['Understands repeats, limits and preferences','Works by voice on mobile','Asks a quick question when something is unclear']],
+ ['move','Smart rescheduling','When plans change, your day keeps up','A meeting runs over or something urgent comes up. Kairo rebuilds the rest of your day in seconds, and keeps what matters most.',['Never moves events other people invited you to','Keeps fixed commitments like school pickups','Tells you what moved and why']],
+ ['focus','Focus protection','Deep work time that stays yours','Kairo blocks time for focused work when your energy is highest, and adds short breaks so you don\'t burn out.',['Focus blocks show as busy to others','Breaks after long meetings','Mutes notifications during focus, if you like']],
+ ['goal','Goals and habits','Big goals, broken into small sessions','Tell Kairo what you want to achieve and by when. It plans the sessions, tracks your streaks and adjusts when you miss a day.',['Fitness, learning, side projects and more','Streaks and weekly progress','Catches you up gently after a missed session']],
+ ['bal','Life balance','See where your time really goes','A weekly view of your time across work, family, health, growth and rest, with a nudge when one area starts to take over.',['Weekly and monthly trends','Set the balance you want','Suggestions to get back on track']],
+ ['brief','Daily briefing','Start every day knowing the plan','Each morning, a short summary of your day: what is coming up, what to prepare and anything that changed overnight.',['On your phone, by email or in Slack','Prep notes for each meeting','Travel time and leave-by reminders']],
+ ['share','Shared calendars','Plan together without the back-and-forth','Share calendars with a partner, family or team. Kairo finds times that work for everyone and keeps each person\'s plan in sync.',['Find-a-time for groups','Shared tasks and chores','Each person keeps private events private']],
+ ['priv','Privacy and security','Your life, kept private','Kairo knows a lot about your days, so we protect it. Your data is encrypted, never sold and never used to train AI models.',['Encryption in transit and at rest','Export or delete everything anytime','Sign in with Google, Apple or Microsoft']]
+];
+const id=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'');
+document.getElementById('jump').innerHTML=F.map(f=>`<a href="#${id(f[1])}">${f[1]}</a>`).join('');
+const draw=()=>document.getElementById('feats').innerHTML=F.map(([v,tag,h,p,l])=>`<section class="f" id="${id(tag)}"><div class="txt"><em>${tag}</em><h2>${h}</h2><p class="lede">${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="vis" aria-hidden="true"><div class="ui">${V[v]()}</div></div></section>`).join('');
+draw();
+
+document.getElementById('plat').innerHTML=[['iPhone','iOS 16 and up'],['Android','Android 10 and up'],['Mac','macOS 13 and up'],['Windows','Windows 10 and up'],['Web','Any modern browser']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+document.getElementById('logos').innerHTML=['Google Calendar','Outlook','Apple Calendar','Slack','Notion','Zoom','Microsoft Teams','Todoist','Gmail','Asana'].map(x=>`<span>${x}</span>`).join('');
+document.getElementById('soon').innerHTML=[['In progress','Travel planning','Trips planned around flights, time zones and jet lag.'],['Planned','Email to tasks','Forward an email and Kairo turns it into scheduled tasks.'],['Exploring','Wearable sync','Plan around your sleep and energy from your watch.']].map(s=>`<div class="step"><em>${s[0]}</em><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+const jw=document.getElementById('jump'),links=[...jw.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));on&&jw.scrollTo({left:on.offsetLeft-16,behavior:'smooth'})}}),{rootMargin:'-25% 0px -70% 0px'});
+document.querySelectorAll('.f').forEach(s=>io.observe(s));
+
+const mo=new MutationObserver(()=>{draw();document.querySelectorAll('.f').forEach(s=>io.observe(s))});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsMsg').hidden=false});
+}
+</script>
+<script src="wave.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo sign up</title>
+<meta name="claude:search" content="Sign up and log in page for Kairo, an AI scheduling app. Visitors create an account with email or a Google, Apple or Microsoft button, then go through a short onboarding: connect calendars, pick goals, set work hours and see a first AI plan. Split screen with a form on cream and a coral and pink striated light wave panel, like a SaaS registration screen. The social sign-in buttons show the Google, Apple and Microsoft logos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+html,body{height:100%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%}
+.side{display:flex;flex-direction:column;padding:28px max(5vw,16px)}
+.side .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.side .bar a.back{font-size:14px;color:var(--mute)}
+.side .bar a.back:hover{color:var(--ink)}
+.box{width:min(440px,100%);margin:auto;padding-block:40px}
+.box h1{font-size:clamp(34px,4vw,44px);margin-bottom:10px}
+.box .lede{font-size:16px;margin-bottom:28px}
+.soc{display:grid;gap:10px}
+.soc button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.soc button:hover{border-color:color-mix(in srgb,var(--coral) 40%,var(--line))}
+.soc svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--mute);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld{display:block;margin-bottom:16px}
+.fld span{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.fld input,.fld select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif}
+.fld input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:transparent}
+.fld .err{color:#c2364a;font-size:13px;margin-top:6px;display:none}
+.fld.bad input{border-color:#c2364a}.fld.bad .err{display:block}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:6px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--bg2);color:var(--mute);font:500 13px Inter,sans-serif;cursor:pointer}
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.meter i{height:4px;border-radius:99px;background:var(--line)}
+.meter.s1 i:nth-child(-n+1){background:#e04a5c}.meter.s2 i:nth-child(-n+2){background:var(--sun)}.meter.s3 i:nth-child(-n+3){background:var(--coral)}.meter.s4 i{background:#3a9d6e}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 22px}
+.chk input{width:20px;height:20px;accent-color:var(--coral);flex:none;margin-top:1px}
+.chk a{color:var(--ink);text-decoration:underline}
+.go{width:100%;justify-content:center}
+.swap{margin-top:22px;font-size:14px;color:var(--mute);text-align:center}
+.swap a{color:var(--coral);font-weight:500}
+.fine{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+
+.prog{display:flex;gap:6px;margin-bottom:28px}
+.prog i{flex:1;height:4px;border-radius:99px;background:var(--line)}
+.prog i.on{background:linear-gradient(90deg,var(--coral),var(--pink))}
+.steplbl{font-size:13px;color:var(--coral);font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:10px;margin-bottom:24px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.opt input{width:20px;height:20px;accent-color:var(--coral);flex:none}
+.opt small{margin-left:auto;color:var(--mute);font-size:13px}
+.opt:has(input:checked){border-color:var(--coral);background:color-mix(in srgb,var(--coral2) 40%,var(--card))}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px Inter,sans-serif;cursor:pointer}
+.tags button[aria-pressed=true]{background:var(--coral2);border-color:transparent;color:light-dark(#8f3527,#ffd8cf)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.nav2{display:flex;gap:10px}
+.nav2 .btn{flex:1;justify-content:center}
+.done .slot{font-size:14px}
+[hidden]{display:none!important}
+
+.art{position:relative;overflow:hidden;background:linear-gradient(160deg,#fdf1e8,#fbe0d6);display:flex;align-items:center;justify-content:center;padding:40px}
+:root[data-theme=dark] .art{background:linear-gradient(160deg,#20151a,#2a1a1e)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .art{background:linear-gradient(160deg,#20151a,#2a1a1e)}}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 70%,transparent),transparent 40%);pointer-events:none}
+.art .day{position:relative;z-index:2;justify-self:auto}
+.art .quote{position:relative;z-index:2;margin-top:18px;font:300 22px/1.3 Outfit,sans-serif;max-width:22ch}
+.art .stack{position:relative;z-index:2;width:min(400px,100%)}
+.perks{list-style:none;margin:18px 0 0;padding:0;font-size:15px}
+.perks li{padding:7px 0 7px 26px;position:relative}
+.perks li::before{content:"";position:absolute;left:3px;top:13px;width:12px;height:6px;border-left:1.6px solid var(--coral);border-bottom:1.6px solid var(--coral);transform:rotate(-45deg)}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.art{display:none}}
+</style>
+</head>
+<body>
+<div class="split">
+  <div class="side">
+    <div class="bar">
+      <a class="logo" href="index.html"><i></i>KAIRO</a>
+      <a class="back" href="index.html">← Back to site</a>
+    </div>
+
+    <div class="box">
+      <!-- account -->
+      <form id="acct" novalidate>
+        <h1 id="ttl">Create your account</h1>
+        <p class="lede" id="sub">Start your 14-day free trial. No card needed.</p>
+        <div class="soc">
+          <button type="button" data-p="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FBBC05" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#EA4335" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#34A853" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+          <button type="button" data-p="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Continue with Apple</button>
+          <button type="button" data-p="Microsoft"><svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>Continue with Microsoft</button>
+        </div>
+        <div class="or">or with email</div>
+        <label class="fld" id="fName"><span>Your name</span><input id="name" autocomplete="name" placeholder="Alex Morgan"><div class="err">Please tell us your name.</div></label>
+        <label class="fld" id="fEmail"><span>Email</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please enter a valid email address.</div></label>
+        <label class="fld" id="fPw"><span>Password</span>
+          <div class="pw"><input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" id="show" aria-label="Show password">Show</button></div>
+          <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hint" id="pwHint">Use 8 or more characters with a mix of letters and numbers.</div>
+          <div class="err">Your password needs at least 8 characters.</div>
+        </label>
+        <a href="#" id="forgot" class="hint" hidden style="display:block;margin:-6px 0 18px;text-align:right">Forgot password?</a>
+        <label class="chk" id="terms"><input type="checkbox" id="agree"><span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span></label>
+        <button class="btn pri go" type="submit" id="goBtn">Create account</button>
+        <p class="fine" id="fine">This preview doesn't create real accounts or store anything.</p>
+        <p class="swap" id="swap">Already have an account? <a href="#login">Log in</a></p>
+      </form>
+
+      <!-- onboarding -->
+      <div id="onb" hidden>
+        <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+
+        <section data-s="0">
+          <p class="steplbl">Step 1 of 4</p>
+          <h1>Connect your calendars</h1>
+          <p class="lede">Kairo plans around what you already have, so nothing gets double-booked.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" checked>Google Calendar<small>Recommended</small></label>
+            <label class="opt"><input type="checkbox">Outlook Calendar</label>
+            <label class="opt"><input type="checkbox">Apple Calendar</label>
+          </div>
+        </section>
+
+        <section data-s="1" hidden>
+          <p class="steplbl">Step 2 of 4</p>
+          <h1>What should Kairo help with?</h1>
+          <p class="lede">Pick as many as you like. You can change these anytime.</p>
+          <div class="tags" id="goals"></div>
+        </section>
+
+        <section data-s="2" hidden>
+          <p class="steplbl">Step 3 of 4</p>
+          <h1>Tell us about your day</h1>
+          <p class="lede">So Kairo knows when to plan work, and when to leave you alone.</p>
+          <div class="row2">
+            <label class="fld"><span>Work starts</span><select id="wStart"><option>7:00</option><option>8:00</option><option selected>9:00</option><option>10:00</option></select></label>
+            <label class="fld"><span>Work ends</span><select id="wEnd"><option>16:00</option><option selected>17:00</option><option>18:00</option><option>19:00</option></select></label>
+          </div>
+          <p style="font-size:14px;font-weight:500;margin:4px 0 8px">When do you focus best?</p>
+          <div class="tags" id="energy"></div>
+        </section>
+
+        <section data-s="3" hidden class="done">
+          <p class="steplbl">All set</p>
+          <h1 id="doneT">Your first plan is ready</h1>
+          <p class="lede" id="doneSub"></p>
+          <div id="plan" style="margin-bottom:24px"></div>
+        </section>
+
+        <div class="nav2">
+          <button class="btn sec" type="button" id="back">Back</button>
+          <button class="btn pri" type="button" id="next">Continue</button>
+        </div>
+        <p class="fine" id="skip"><a href="#" id="skipA">Skip for now</a></p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="art" aria-hidden="true">
+    <canvas id="wave"></canvas>
+    <div class="stack">
+      <div class="day">
+        <div class="top"><b>Your Monday</b><span>Planned by Kairo</span></div>
+        <div class="slot"><time>7:00</time><div style="--c:#fbdbe5;--d:#e04a7d">Morning run<small>30m</small></div></div>
+        <div class="slot"><time>9:00</time><div style="--c:#fde3d6;--d:#ec6f5c">Focus: project plan<small>2h</small></div></div>
+        <div class="slot"><time>12:30</time><div style="--c:#fdeccc;--d:#e7a23a">Lunch with a friend<small>1h</small></div></div>
+        <div class="slot"><time>19:00</time><div style="--c:#efe0f5;--d:#a46bc4">Read 20 pages<small>30m</small></div></div>
+      </div>
+      <ul class="perks"><li>14 days of Pro, free</li><li>No card needed</li><li>Cancel or export anytime</li></ul>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let mode='signup',step=0;
+const goals=['Work and deadlines','Fitness and health','Family time','Learning','Side projects','Better sleep','Chores and errands','Social life'];
+const picked=new Set(['Work and deadlines','Fitness and health']);
+let energy='Mornings';
+const drawTags=()=>{
+  $('goals').innerHTML=goals.map(g=>`<button type="button" aria-pressed="${picked.has(g)}">${g}</button>`).join('');
+  $('energy').innerHTML=['Mornings','Afternoons','Evenings'].map(e=>`<button type="button" aria-pressed="${e===energy}">${e}</button>`).join('');
+};
+$('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.textContent;picked.has(g)?picked.delete(g):picked.add(g);drawTags()});
+$('energy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;energy=b.textContent;drawTags()});
+
+const setMode=m=>{
+  mode=m;const login=m==='login';
+  $('ttl').textContent=login?'Welcome back':'Create your account';
+  $('sub').textContent=login?'Log in to see today\'s plan.':'Start your 14-day free trial. No card needed.';
+  $('fName').hidden=login;$('terms').hidden=login;$('meter').hidden=login;$('pwHint').hidden=login;$('forgot').hidden=!login;
+  $('pw').autocomplete=login?'current-password':'new-password';
+  $('goBtn').textContent=login?'Log in':'Create account';
+  $('swap').innerHTML=login?'New to Kairo? <a href="#signup">Create an account</a>':'Already have an account? <a href="#login">Log in</a>';
+  document.querySelectorAll('.fld').forEach(f=>f.classList.remove('bad'));
+};
+const route=()=>{$('acct').hidden=false;$('onb').hidden=true;setMode(location.hash==='#login'?'login':'signup')};
+addEventListener('hashchange',route);
+
+$('show').onclick=()=>{const p=$('pw'),s=p.type==='password';p.type=s?'text':'password';$('show').textContent=s?'Hide':'Show';$('show').setAttribute('aria-label',s?'Hide password':'Show password')};
+$('pw').addEventListener('input',()=>{const v=$('pw').value;let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v)||v.length>=14)s++;$('meter').className='meter'+(v?' s'+Math.max(1,s):'');$('fPw').classList.remove('bad')});
+['name','email'].forEach(i=>$(i).addEventListener('input',()=>$(i==='name'?'fName':'fEmail').classList.remove('bad')));
+
+const startOnb=()=>{$('acct').hidden=true;$('onb').hidden=false;step=0;showStep()};
+document.querySelectorAll('.soc button').forEach(b=>b.onclick=()=>{if(mode==='login'){loggedIn(b.dataset.p)}else startOnb()});
+const loggedIn=()=>{$('acct').hidden=true;$('onb').hidden=false;step=3;$('doneT').textContent='Welcome back';buildPlan(true);showStep()};
+
+$('acct').addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const bad=(f,c)=>{$(f).classList.toggle('bad',c);if(c)ok=false};
+  if(mode==='signup')bad('fName',!$('name').value.trim());
+  bad('fEmail',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()));
+  bad('fPw',$('pw').value.length<8);
+  if(mode==='signup'&&!$('agree').checked){ok=false;$('terms').style.color='#c2364a'}else $('terms').style.color='';
+  if(!ok){const f=document.querySelector('.fld.bad input');f&&f.focus();return}
+  mode==='login'?loggedIn():startOnb();
+});
+
+const buildPlan=login=>{
+  const first=($('name').value.trim().split(' ')[0])||'';
+  const st=$('wStart').value,en=$('wEnd').value;
+  const fh=energy==='Mornings'?st:energy==='Afternoons'?'14:00':'19:00';
+  const items=[['7:00','Morning run','#fbdbe5','#e04a7d',picked.has('Fitness and health')],[fh,'Focus block','#fde3d6','#ec6f5c',true],['12:30','Lunch break','#fdeccc','#e7a23a',true],[en,'Wrap up the day','#fde3d6','#ec6f5c',true],['18:30','Family dinner','#fdeccc','#e7a23a',picked.has('Family time')],['20:00','Learn for 30 min','#efe0f5','#a46bc4',picked.has('Learning')],['21:00','Side project','#efe0f5','#a46bc4',picked.has('Side projects')],['22:30','Wind down for sleep','#f3ebe4','#b29a8c',picked.has('Better sleep')]].filter(x=>x[4]);
+  const toM=t=>{const [h,m]=t.split(':');return +h*60+ +m};
+  items.sort((a,b)=>toM(a[0])-toM(b[0]));
+  $('plan').innerHTML=items.map(([t,n,c,d])=>`<div class="slot"><time>${t}</time><div style="--c:${c};--d:${d}">${n}</div></div>`).join('');
+  $('doneSub').textContent=login?'Here is today. Sample data in this preview.':`${first?first+', here':'Here'} is a sample of tomorrow, built from your answers. Work ${st} to ${en}, focus in the ${energy.toLowerCase()}.`;
+};
+
+const showStep=()=>{
+  document.querySelectorAll('#onb section').forEach(s=>s.hidden=+s.dataset.s!==step);
+  document.querySelectorAll('#prog i').forEach((i,n)=>i.classList.toggle('on',n<=step));
+  $('back').hidden=step===0||step===3;
+  $('next').textContent=step===2?'Build my plan':step===3?'Go to my calendar':'Continue';
+  $('skip').hidden=step===3;
+  if(step===3)buildPlan(false);
+  const h=document.querySelector(`#onb section[data-s="${step}"] h1`);h&&h.setAttribute('tabindex','-1');h&&h.focus({preventScroll:true});
+};
+$('next').onclick=()=>{if(step<3){step++;showStep()}else{$('next').textContent='Opening your calendar…';setTimeout(()=>location.href='index.html',700)}};
+$('back').onclick=()=>{if(step>0){step--;showStep()}};
+$('skipA').onclick=e=>{e.preventDefault();step=3;showStep()};
+
+drawTags();route();
+}
+</script>
+<script src="wave.js"></script>
+</body>
+</html>

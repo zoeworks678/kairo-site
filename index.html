@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo AI scheduler homepage</title>
+<meta name="claude:search" content="Marketing homepage for Kairo, an AI scheduling app that plans work, personal life and goals in one calendar. Visitors read the features, try a sample planner that turns a request into a day plan, compare plans and read FAQs. Warm cream page with an animated coral, peach and pink striated light wave, like a SaaS landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#top"><i></i>KAIRO</a>
+    <ul>
+      <li><a href="features.html">Product</a></li>
+      <li><a href="#life">Solutions</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="end">
+      <a class="login" href="signup.html#login">Log in</a>
+      <a class="btn soft" href="signup.html">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <a class="pill" href="#demo"><b>New</b>Plan your week with one sentence →</a>
+      <h1>Your whole life,<br>scheduled by AI</h1>
+      <p class="lede">Kairo plans your work, your personal life and everything in between. It finds the right time for every task, protects your focus and rebuilds your day when plans change.</p>
+      <div class="cta">
+        <a class="btn pri" href="signup.html">Start free trial</a>
+        <a class="btn sec" href="#demo">See how it works
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+      </div>
+      <p class="note">14 days free · No card needed · Cancel anytime</p>
+    </div>
+
+    <div class="day" aria-label="Example day planned by Kairo">
+      <div class="top"><b>Thursday</b><span>Planned by Kairo</span></div>
+      <div id="heroSlots"></div>
+      <div class="ai"><i></i><span>Your 2pm call moved to 3pm, so I shifted deep work earlier and kept your evening run.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="tile"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <div><h3>Plan with clarity</h3><p>Work, home and goals in one calm calendar.</p></div></div>
+    <div class="tile"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>
+      <div><h3>Adapt in seconds</h3><p>Meetings run over? Your day rebuilds itself.</p></div></div>
+    <div class="tile"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+      <div><h3>Live with balance</h3><p>Rest, family and health get time too.</p></div></div>
+    <div class="stat"><b>1 sentence</b><span>is all it takes to plan your week</span></div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tell it what matters.<br>Get a day that works.</h2>
+      <p class="lede">Write what you need in plain words. Kairo weighs deadlines, energy and your free time, then builds the plan.</p>
+    </div>
+    <div class="demo">
+      <form class="ask" id="askForm">
+        <label for="prompt">What do you need to fit in?</label>
+        <textarea id="prompt"></textarea>
+        <div class="chips" id="chips" role="group" aria-label="Example requests"></div>
+        <button class="btn pri" type="submit">Plan my day</button>
+      </form>
+      <div class="plan" id="plan" aria-live="polite">
+        <div class="top"><b id="planTitle">Your plan</b><span id="planSub"></span></div>
+        <div class="mix" id="mix"></div>
+        <div class="legend" id="legend"></div>
+        <div id="planSlots"></div>
+        <p class="sample">Sample preview. The real app uses your own calendars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band areas" id="life">
+  <div class="wrap">
+    <div class="head">
+      <h2>One planner for<br>every part of life</h2>
+      <p class="lede">Most calendars only see your meetings. Kairo sees the whole picture, so nothing important gets squeezed out.</p>
+    </div>
+    <div class="cols" id="areas"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>Set up in five minutes</h2><p class="lede">No templates to build or rules to write. Connect, tell it about you and let it plan.</p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Built to think ahead</h2><p class="lede">Everything you need to stop managing your calendar and start living it.</p></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Works with your tools</h2><p class="lede">Kairo connects to the calendars and apps you already use, and keeps them in sync both ways.</p></div>
+    <div class="logos" id="logos"></div>
+  </div>
+</section>
+
+<section class="band areas" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Simple pricing</h2>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button type="button" id="mBtn" aria-pressed="false">Monthly</button>
+        <button type="button" id="yBtn" aria-pressed="true">Yearly · save 20%</button>
+      </div>
+    </div>
+    <div class="price" id="price"></div>
+    <p style="text-align:center;margin-top:32px"><a class="btn sec" href="pricing.html">Compare all plans</a></p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><h2>Questions,<br>answered</h2><p class="lede" style="margin-top:18px">Can't find what you need? Reach us at hello@kairo.app.</p></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="final">
+    <h2>Give every hour a purpose</h2>
+    <p>Start your free trial today and let Kairo plan your first week. It takes less time than making coffee.</p>
+    <div class="cta"><a class="btn pri" href="signup.html">Start free trial</a><a class="btn sec" href="#demo">Try the planner</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="#top"><i></i>KAIRO</a>
+      <p>The AI scheduler for your work, your life and everything beyond.</p>
+      <form class="news" id="news"><input id="newsEmail" type="email" placeholder="Your email" aria-label="Email for newsletter" required><button class="btn pri" type="submit">Subscribe</button></form>
+      <p id="newsMsg" class="note" hidden>Thanks! This preview doesn't send anything yet.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#how">How it works</a></li><li><a href="#">Integrations</a></li><li><a href="#">Download</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="#life">Professionals</a></li><li><a href="#life">Students</a></li><li><a href="#life">Families</a></li><li><a href="#life">Freelancers</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Help center</a></li><li><a href="#">Changelog</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Kairo. All rights reserved.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span></div>
+</footer>
+
+<script>
+{
+const K={work:['#fde3d6','#ec6f5c','Work'],me:['#fdeccc','#e7a23a','Personal'],health:['#fbdbe5','#e04a7d','Health'],grow:['#efe0f5','#a46bc4','Growth'],rest:['#f3ebe4','#b29a8c','Rest']};
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const slot=([t,n,k,d])=>{const c=K[k];const bg=dark()?`color-mix(in srgb,${c[1]} 22%,#22171b)`:c[0];return `<div class="slot"><time>${t}</time><div style="--c:${bg};--d:${c[1]}">${n}<small>${d}</small></div></div>`};
+
+const hero=[['7:00','Morning run','health','30m'],['9:00','Deep work: Q1 plan','work','2h'],['11:30','Team stand-up','work','15m'],['13:00','Lunch with Maya','me','1h'],['15:00','Client call','work','45m'],['18:30','Spanish lesson','grow','30m']];
+const drawHero=()=>document.getElementById('heroSlots').innerHTML=hero.map(slot).join('');
+
+const presets=[
+ {label:'Busy workday',text:'Finish the investor deck by 4pm, two meetings, and I still want a workout and dinner with my partner.',title:'Focused Tuesday',sub:'Deck done by 3:30',slots:[['7:30','Gym, strength','health','45m'],['9:00','Investor deck, part 1','work','2h'],['11:00','Product sync','work','30m'],['11:45','Walk and reset','rest','15m'],['12:00','Lunch','me','45m'],['13:00','Investor deck, part 2','work','2h 30m'],['15:30','Design review','work','45m'],['19:00','Dinner with partner','me','1h 30m']]},
+ {label:'Student exam week',text:'Exam on Friday, three chapters left, part-time shift at 5pm, and I need to sleep 8 hours.',title:'Study Wednesday',sub:'Chapter 7 to 9 covered',slots:[['8:00','Breakfast','me','30m'],['8:30','Chapter 7 review','grow','1h 30m'],['10:00','Break and stretch','rest','15m'],['10:15','Chapter 8 practice','grow','1h 45m'],['12:00','Lunch with friends','me','1h'],['13:30','Chapter 9 and quiz','grow','2h'],['17:00','Shift at the café','work','4h'],['23:00','Lights out','rest','8h']]},
+ {label:'Parent weekend',text:'Kids football at 10, groceries, call Mum, fix the bike, and some time just for me.',title:'Family Saturday',sub:'With 2 hours just for you',slots:[['8:00','Family breakfast','me','1h'],['10:00','Kids football','me','1h 30m'],['12:00','Groceries','me','45m'],['13:00','Lunch','me','1h'],['14:30','Fix the bike','me','1h'],['16:00','Call Mum','me','30m'],['17:00','Yoga and reading','health','2h'],['20:00','Movie night','rest','2h']]},
+ {label:'Side project',text:'Full-time job, but I want 6 hours a week on my app, plus three runs and a guitar practice.',title:'Balanced week',sub:'6h on your app, 3 runs',slots:[['Mon','Run, 5 km','health','35m'],['Mon','App: login screen','grow','1h 30m'],['Tue','Guitar practice','grow','45m'],['Wed','Run, intervals','health','40m'],['Wed','App: database','grow','1h 30m'],['Fri','Run, easy','health','35m'],['Sat','App: launch page','grow','3h'],['Sun','Rest day','rest','all day']]}
+];
+let cur=0;
+const chips=document.getElementById('chips'),pr=document.getElementById('prompt'),plan=document.getElementById('plan');
+const drawChips=()=>chips.innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${p.label}</button>`).join('');
+const mins=d=>{if(d==='all day')return 600;const h=/(\d+)h/.exec(d),m=/(\d+)m/.exec(d);return (h?+h[1]*60:0)+(m?+m[1]:0)};
+const drawPlan=p=>{
+  document.getElementById('planTitle').textContent=p.title;
+  document.getElementById('planSub').textContent=p.sub;
+  const tot={};p.slots.forEach(s=>tot[s[2]]=(tot[s[2]]||0)+mins(s[3]));
+  const all=Object.values(tot).reduce((a,b)=>a+b,0);
+  document.getElementById('mix').innerHTML=Object.keys(tot).map(k=>`<i style="width:${tot[k]/all*100}%;background:${K[k][1]}"></i>`).join('');
+  document.getElementById('legend').innerHTML=Object.keys(tot).map(k=>`<span style="--d:${K[k][1]}">${K[k][2]} ${Math.round(tot[k]/all*100)}%</span>`).join('');
+  document.getElementById('planSlots').innerHTML=p.slots.map(slot).join('');
+};
+const pick=i=>{cur=i;pr.value=presets[i].text;drawChips();drawPlan(presets[i])};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+document.getElementById('askForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=pr.value.toLowerCase();
+  const keys=[['deck','meeting','client','work'],['exam','study','chapter','class'],['kids','family','mum','weekend','groceries'],['app','project','week','guitar','run']];
+  let best=cur,score=0;keys.forEach((ks,i)=>{const s=ks.filter(k=>t.includes(k)).length;if(s>score){score=s;best=i}});
+  plan.classList.add('busy');
+  setTimeout(()=>{plan.classList.remove('busy');cur=best;drawChips();drawPlan(presets[best])},450);
+});
+
+const areas=[
+ {t:'Work',g:'linear-gradient(120deg,#fbd5c4,#ec6f5c)',d:'Protect deep work, prep for meetings and hit every deadline without the late nights.',l:['Deadline-aware task planning','Auto-blocked focus time','Meeting buffers and prep']},
+ {t:'Personal life',g:'linear-gradient(120deg,#fde7c2,#f2a65a)',d:'Family, friends, errands and the life admin that usually slips through the cracks.',l:['Shared family calendars','Errands batched by place','Birthdays and reminders']},
+ {t:'Everything beyond',g:'linear-gradient(120deg,#f8c9d6,#d9467a)',d:'The goals you keep meaning to start. Kairo finds the time and keeps you on track.',l:['Fitness and habit streaks','Learning and side projects','Rest days, travel and recovery']}
+];
+document.getElementById('areas').innerHTML=areas.map(a=>`<div class="area"><div class="sw" style="--g:${a.g}"></div><h3>${a.t}</h3><p class="lede" style="font-size:15px">${a.d}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const steps=[['Connect','Link your calendars','Google, Outlook, Apple and more. Kairo reads your existing events so nothing gets double-booked.'],['Teach','Tell Kairo about you','Your work hours, energy peaks, goals and what you never want to miss. Just write it the way you would say it.'],['Relax','Get your plan, every day','A fresh schedule each morning that adjusts on its own when plans change.']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><em>${s[0]}</em><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+const feats=[['AI auto-scheduling','Places every task at the best time, based on priority, deadline and how long it really takes.'],['Plain-language input','Type "gym three times a week, mornings" and it just happens.'],['Smart rescheduling','When something moves, the rest of your day reshuffles in seconds.'],['Focus protection','Guards deep-work blocks and adds breaks before you burn out.'],['Goals and habits','Turn big goals into small weekly sessions and track your streaks.'],['Life balance view','See where your time goes each week across work, family and you.'],['Daily briefing','A short morning summary of your day, with what to prepare.'],['Shared calendars','Plan with a partner, family or team without endless messages.'],['Private by design','Encrypted data, never sold, and you can delete it all anytime.']];
+document.getElementById('feat').innerHTML=feats.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+document.getElementById('logos').innerHTML=['Google Calendar','Outlook','Apple Calendar','Slack','Notion','Zoom','Microsoft Teams','Todoist','Gmail','Asana'].map(x=>`<span>${x}</span>`).join('');
+
+const tiers=[
+ {n:'Starter',m:0,y:0,d:'For trying AI planning on your own.',f:['1 connected calendar','AI daily plan','Up to 30 tasks','Mobile and web apps'],b:'Start free'},
+ {n:'Pro',m:12,y:9.6,d:'For people who want their whole life planned.',f:['Unlimited calendars','Smart rescheduling','Goals, habits and focus time','Life balance insights','Priority AI'],b:'Start 14-day trial',hot:1},
+ {n:'Family & Team',m:24,y:19.2,d:'Up to 6 people planning together.',f:['Everything in Pro','Shared calendars','Group scheduling','Admin controls'],b:'Start 14-day trial'}
+];
+let yearly=true;
+const mB=document.getElementById('mBtn'),yB=document.getElementById('yBtn');
+const drawPrice=()=>{
+  mB.setAttribute('aria-pressed',!yearly);yB.setAttribute('aria-pressed',yearly);
+  document.getElementById('price').innerHTML=tiers.map(t=>{const v=yearly?t.y:t.m;return `<div class="tier${t.hot?' hot':''}">${t.hot?'<span class="tag">Most popular</span>':''}<h3>${t.n}</h3><div class="amt">$${v%1?v.toFixed(2):v}<small> / month${v&&yearly?', billed yearly':''}</small></div><p class="lede" style="font-size:15px">${t.d}</p><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${t.hot?'pri':'sec'}" href="signup.html">${t.b}</a></div>`}).join('');
+};
+mB.onclick=()=>{yearly=false;drawPrice()};yB.onclick=()=>{yearly=true;drawPrice()};
+
+const faqs=[['How does the AI decide when to schedule things?','It looks at your deadlines, priorities, how long tasks usually take you and the times you tend to focus best. You can always drag a block to a new spot and it learns from that.'],['Will it change my existing meetings?','No. Kairo never moves events other people invited you to. It plans your tasks and personal time around them.'],['Is my data private?','Your data is encrypted in transit and at rest. We never sell it, and you can export or delete everything from your settings at any time.'],['Can I use it with my family or team?','Yes. The Family & Team plan lets up to six people share calendars and find time together.'],['What happens after the free trial?','You choose a plan or move to the free Starter plan. We remind you before the trial ends, and you are never charged without a card on file.']];
+document.getElementById('faqs').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsMsg').hidden=false});
+
+const redraw=()=>{drawHero();drawPlan(presets[cur])};
+const mo=new MutationObserver(redraw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+
+drawHero();pick(0);drawPrice();
+}
+</script>
+<script src="wave.js"></script>
+</body>
+</html>
